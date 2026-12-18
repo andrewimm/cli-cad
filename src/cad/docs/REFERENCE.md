@@ -371,6 +371,29 @@ Views: `iso front back left right top bottom iso_back iso_left iso_bottom all`,
 Every PNG has a sidecar JSON with the camera vectors, `mm_per_pixel`, and the
 model bbox; images are annotated with the view, screen axes, an axis triad and a scale bar.
 
+## Wood grain on a flat face
+
+```python
+p = Part("rail")
+p.box(299, 20, 20, name="timber")
+p.wood_grain(on=p.faces("timber.front"), length=295, width=18,
+             depth=0.18, spacing=1.48, seed=5, knot=True, name="oak")
+```
+
+- `wood_grain(on=, length=, width=, depth=0.16, spacing=1.4, seed=0, knot=False, at=None, up=None, name=None)`
+  cuts winding, variable-width grooves into a single planar face. These cuts survive STEP and mesh
+  export. The groove bottoms are selectable as `p.faces("oak.floor")`.
+- The rectangular patch is centred on the face centroid. Use `at=(u, v)` for a local offset or
+  `at=(x, y, z)` for a projected world point. Length follows the face U axis. Width follows V,
+  set by `up` (normally world +Z, or +Y on horizontal faces). Dimensions are in mm.
+- Leave smooth margins around screw seats, corners and joinery. The whole patch must fit on the
+  face with uninterrupted stock to at least 0.01 mm beyond the cut. Add the grain after holes
+  and edge treatments so those clearances can be checked.
+- `spacing` is the target distance between lines. Use at least four spacings along the grain
+  and two across it (six across for a local knot). Change the integer seed for each plank.
+  Try a short sample in the final print orientation before committing to large parts. Fine
+  lines may disappear at coarse layer heights or with aggressive slicer simplification.
+
 ## Text: engrave and emboss
 
 ```python

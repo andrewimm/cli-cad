@@ -1262,6 +1262,38 @@ class Part:
                   "lead_in_angle": lead_in_angle, "retention_angle": retention_angle}
         return self._run("snap_hook", name, params, build)
 
+    def wood_grain(self, *, on, length: float, width: float, depth: float = 0.16,
+                   spacing: float = 1.4, seed: int = 0, knot: bool = False,
+                   at: Sequence[float] | None = None, up: Sequence[float] | None = None,
+                   name: str | None = None) -> FeatureRef:
+        """Carve long, irregular growth lines into a rectangular area of one planar face.
+
+        Length runs along face U, width along V (up). Set seed for reproducible variation.
+        The entire patch must be clear of edges, holes and underlying cavities.
+        """
+        from .woodgrain import cutters
+
+        _pos(length=length, width=width, depth=depth, spacing=spacing)
+        if not isinstance(seed, int) or isinstance(seed, bool) or not isinstance(knot, bool):
+            raise CadError(INVALID_ARGUMENT, "wood_grain expects an integer seed and a boolean knot",
+                           hint="use e.g. seed=5, knot=True")
+        if not isinstance(on, FaceSelection) or len(on.shapes) != 1:
+            raise CadError(INVALID_ARGUMENT, "wood_grain needs one planar face",
+                           hint="select one face with on=part.faces('base.front')")
+
+        def build(feat):
+            self._check_current(on, feat.id)
+            self._record_selection(feat, "on", on)
+            plane = Plane.from_face(on, at=at, up=up)
+            tools = cutters(self.shape, on.shapes[0], plane, length, width, depth, spacing, seed, knot)
+            refs = _axial_refs(feat.id, _occ.compound(tools), tuple(-n for n in plane.normal))
+            refs[f"{feat.id}.floor"] = refs.pop(f"{feat.id}.end")
+            self._body_op(feat, tools, refs, "cut")
+            feat.metrics["grooves"] = len(tools)
+
+        return self._run("wood_grain", name, dict(on=on, length=length, width=width, depth=depth,
+                                                  spacing=spacing, seed=seed, knot=knot, at=at, up=up), build)
+
     # ================================================================== text
     def emboss(self, text: str, *, on, size: float, height: float = 0.6, at: Sequence[float] | None = None,
                up: Sequence[float] | None = None, angle: float = 0.0, font: str | None = None, bold: bool = False,
