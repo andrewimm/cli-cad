@@ -1,6 +1,6 @@
 # S01 case S01-1-0872 (nearly_coincident, input: valid)
 # verdict: {'class': 'defect', 'kinds': ['intersect:nonempty_for_touching']}
-# run: uv run python /Users/andrew/dev/github/clicd/stress-runs/S01-seed1-20261107-182715/failures/S01-1-0872/repro.py
+# run: uv run python stress-runs/S01-seed1-20261107-182715/failures/S01-1-0872/repro.py
 import math, time
 from cad import CadError, Part, Profile, Plane, _occ
 

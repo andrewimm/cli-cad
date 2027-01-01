@@ -1,6 +1,6 @@
 # S01 case S01-1-0337 (partial_overlap, input: valid)
 # verdict: {'class': 'defect', 'kinds': ['cut:failed_on_valid_input:NO_BODY']}
-# run: uv run python /Users/andrew/dev/github/clicd/stress-runs/S01-seed1-20261107-182715/failures/S01-1-0337/repro.py
+# run: uv run python stress-runs/S01-seed1-20261107-182715/failures/S01-1-0337/repro.py
 import math, time
 from cad import CadError, Part, Profile, Plane, _occ
 

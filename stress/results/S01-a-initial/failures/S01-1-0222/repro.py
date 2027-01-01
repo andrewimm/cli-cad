@@ -1,6 +1,6 @@
 # S01 case S01-1-0222 (partial_overlap, input: valid)
 # verdict: {'class': 'defect', 'kinds': ['intersect:failed_on_valid_input:NO_BODY', 'union:unexpected_solid_count']}
-# run: uv run python /Users/andrew/dev/github/clicd/stress-runs/S01-seed1-20261107-182715/failures/S01-1-0222/repro.py
+# run: uv run python stress-runs/S01-seed1-20261107-182715/failures/S01-1-0222/repro.py
 import math, time
 from cad import CadError, Part, Profile, Plane, _occ
 

@@ -1,6 +1,6 @@
 # S02 case S02-1-0051 (star_profile/vertical, input: mixed)
 # verdict: {'class': 'defect', 'kinds': ['solid_count_changed', 'stale_selection_accepted']}
-# run: uv run python /Users/andrew/dev/github/clicd/stress-runs/S02-seed1-20261107-183202/failures/S02-1-0051/repro.py
+# run: uv run python stress-runs/S02-seed1-20261107-183202/failures/S02-1-0051/repro.py
 import math, time
 from cad import CadError, Part, Profile, Plane, _occ
 
