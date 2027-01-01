@@ -4,13 +4,14 @@ Each release has a `## X.Y.Z (date)` section; the release workflow publishes it 
 Versions follow [semver](https://semver.org/). Before 1.0, a minor version (0.x.0) may change the scripting
 API or the CLI; patch versions do not.
 
-## Unreleased
+## 0.1.3 (2027-01-01)
 
 - `wood_grain()`: a seeded wood-grain texture of variable-width grooves cut into a flat face
   (`cad docs wood grain`).
 - Dependencies: serde_json 1.0.158 (fixes RUSTSEC-2026-0649, -0650 and -0659); tested with gmsh 5,
   scikit-fem 13 and numpy 2.6, which new installs already pick up.
 - Dependabot also watches the Python and Rust dependencies, not only GitHub Actions.
+- Report security issues privately: see [SECURITY.md](SECURITY.md).
 
 ## 0.1.2 (2026-11-11)
 
