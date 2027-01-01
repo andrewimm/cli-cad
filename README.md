@@ -70,7 +70,7 @@ which then:
 4. runs `cad` once to check that it works.
 
 You need no Rust, compiler or clone. To pin a version, replace `releases/latest/download` with
-`releases/download/v0.1.0`. [CHANGELOG.md](CHANGELOG.md) says what each version changed.
+`releases/download/v0.1.2`. [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
 ### 3. Check it
 
@@ -210,7 +210,7 @@ Agents start from the [Agent Skill](skills/cad/SKILL.md). Its examples run as te
 
 | area | status |
 |---|---|
-| Modelling | box, cylinder, sphere, extrude/revolve of 2D profiles (rect, circle, rounded rect, slot, tapered slot, polygon, text, boolean combos), lofts, sweeps along paths, drafts, holes (through/blind, counterbore, countersink, grids, bolt circles), engraved/embossed text, STEP/IGES/STL import, fillet, chamfer, shell, boolean with other parts, translate/rotate/mirror |
+| Modelling | box, cylinder, sphere, extrude/revolve of 2D profiles (rect, circle, rounded rect, slot, tapered slot, polygon, text, boolean combos), lofts, sweeps along paths, drafts, holes (through/blind, counterbore, countersink, grids, bolt circles), engraved/embossed text, seeded wood-grain texture, STEP/IGES/STL import, fillet, chamfer, shell, boolean with other parts, translate/rotate/mirror |
 | Semantic geometry | feature-generated face names (`base.top`, `hole1.wall`) tracked through OCCT history; user tags; geometric selectors (`facing`, `convex/concave`, `max("z")`, `holes()`…); ambiguity and lost references are reported, never guessed |
 | Validation | validity, solid count, bbox, volume, area, centre of mass, hole detection, min distance, interference, structured warnings (`CUT_NO_EFFECT`, `DISCONNECTED_BODIES`, …) |
 | Feature graph | per-feature params, dependencies (incl. selection provenance), outputs, warnings, timings, failed features |

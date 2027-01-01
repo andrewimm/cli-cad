@@ -9,6 +9,20 @@ authors = [
     { name = "Andrew Imm", email = "aimm22@gmail.com" }
 ]
 requires-python = ">=3.12"
+keywords = ["cad", "parametric-cad", "3d-printing", "opencascade", "ai-agents", "fea", "step", "3mf"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering",
+]
 dependencies = [
     "cadquery-ocp>=8.0.1.1.0",
     "numpy>=2.5.4",
@@ -18,6 +32,8 @@ dependencies = [
 [project.urls]
 Repository = "https://github.com/andrewimm/cli-cad"
 Issues = "https://github.com/andrewimm/cli-cad/issues"
+Changelog = "https://github.com/andrewimm/cli-cad/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/andrewimm/cli-cad/blob/main/src/cad/docs/REFERENCE.md"
 
 [project.optional-dependencies]
 # stress analysis (`cad fea`): gmsh meshes (GPL, so optional), scikit-fem + scipy + pyamg solve
