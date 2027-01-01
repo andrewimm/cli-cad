@@ -6,7 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [
-    { name = "Andrew Imm", email = "aimm22@gmail.com" }
+    { name = "Andrew Imm", email = "494043+andrewimm@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 keywords = ["cad", "parametric-cad", "3d-printing", "opencascade", "ai-agents", "fea", "step", "3mf"]
