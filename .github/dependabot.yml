@@ -4,3 +4,18 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  # Python (pyproject.toml / uv.lock) and Rust (Cargo.toml / Cargo.lock): minor and patch updates in one PR each
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      rust-minor-and-patch:
+        update-types: [minor, patch]

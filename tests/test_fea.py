@@ -91,7 +91,9 @@ def test_thick_tube_internal_pressure():
     tube = Part("tube", material=STEEL_ISH)
     tube.cylinder(2 * ro, 120, name="c")
     tube.hole(2 * ri, at=(0, 0), name="bore")
-    sol = run(tube, lambda s: (s.fixed("c.bottom"), s.pressure("bore.wall", p_)))
+    # "fine": the bore stress is uniform, so where "normal" refines along it is a toss-up and the sampled stretch
+    # may be left at the coarse first-pass size (gmsh 5 refines the ends, 4.15 the middle)
+    sol = run(tube, lambda s: (s.fixed("c.bottom"), s.pressure("bore.wall", p_)), "fine")
     hoop = p_ * (ro ** 2 + ri ** 2) / (ro ** 2 - ri ** 2)
     vm = math.sqrt(hoop ** 2 + p_ ** 2 + hoop * p_)  # sigma_r = -p, sigma_z = 0 (open ends)
     a = sol.arrays

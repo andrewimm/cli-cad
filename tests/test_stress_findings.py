@@ -91,7 +91,9 @@ def test_stress_harness_isolates_crashes_and_timeouts():
     from cadstress.harness import run_cases
 
     out = run_cases([{"id": "ok", "code": "result={'x':1}"},
-                     {"id": "segv", "code": "import ctypes; ctypes.string_at(0)"},
+                     # macOS's crash reporter can hold a crashed process for seconds: give the crash its own
+                     # timeout, or a slow CI runner records it as a timeout
+                     {"id": "segv", "code": "import ctypes; ctypes.string_at(0)", "timeout_s": 30},
                      {"id": "hang", "code": "while True: pass", "timeout_s": 2},
                      {"id": "after", "code": "result={'y':2}"}], workers=2, timeout_s=2)
     assert out["ok"]["status"] == "ran" and out["after"]["status"] == "ran"
